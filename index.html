@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" id="themeColor" content="#0D001A">
+<link rel="manifest" href="data:application/json,{&quot;name&quot;:&quot;ARMY BOMB&quot;,&quot;short_name&quot;:&quot;ARMY BOMB&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#0D001A&quot;,&quot;theme_color&quot;:&quot;#A855F7&quot;}">
+<!-- Cloudflare Web Analytics — 배포 후 YOUR_TOKEN 교체 -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "YOUR_TOKEN"}'></script>
+<title>💜 ARMY BOMB</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;700&display=swap');
+
+  :root { --glow:#A855F7; --dark:#4C1D95; --bg1:#1a0033; --bg2:#0D001A; }
+
+  * { margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation; }
+
+  html {
+    height: 100%;
+    height: -webkit-fill-available;
+  }
+  body {
+    width:100%;
+    height: 100%;
+    height: -webkit-fill-available;
+    min-height: -webkit-fill-available;
+    overflow:hidden;
+    background:var(--bg2);
+    /* Prevent iOS bounce */
+    position: fixed;
+    overscroll-behavior: none;
+  }
+
+  #phone-bomb {
+    position:fixed;
+    inset:0;
+    /* Safe area for notch/Dynamic Island */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    display:flex;flex-direction:column;
+  }
+
+  /* ── GLOBE 65% ── */
+  #globe-section {
+    flex:0 0 68%;position:relative;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    overflow:hidden;cursor:pointer;
+    background:radial-gradient(ellipse at 50% 60%,rgba(255,255,255,0.15) 0%,var(--glow) 25%,var(--dark) 55%,var(--bg1) 75%,var(--bg2) 100%);
+    transition:background 0.5s, flex 0.45s ease;
+  }
+  #ring-sep { transition:opacity 0.3s; }
+  #globe-section::after {
+    content:'';position:absolute;bottom:-1px;left:0;right:0;height:36px;
+    background:var(--bg2);border-radius:50% 50% 0 0/100% 100% 0 0;
+    transition:opacity 0.3s;
+  }
+  .globe-shine {
+    position:absolute;top:8%;left:20%;width:35%;height:18%;
+    background:radial-gradient(ellipse,rgba(255,255,255,0.55) 0%,transparent 70%);
+    border-radius:50%;filter:blur(8px);pointer-events:none;
+  }
+  .pulse-ring {
+    position:absolute;border-radius:50%;border:1px solid var(--glow);opacity:0;pointer-events:none;
+    animation:pulse-out var(--pd,3s) ease-out infinite;animation-delay:var(--pdelay,0s);
+  }
+  @keyframes pulse-out{0%{transform:scale(0.3);opacity:0.7}100%{transform:scale(2.5);opacity:0}}
+
+  .globe-content {
+    position:relative;z-index:2;display:flex;flex-direction:column;
+    align-items:center;gap:6px;padding:0 20px;width:100%;
+    animation:float 3s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  .globe-emoji { font-size:60px;filter:drop-shadow(0 0 18px rgba(255,255,255,0.9)) drop-shadow(0 0 36px var(--glow)); }
+
+  .globe-name {
+    font-family:'Orbitron',sans-serif;font-size:clamp(32px,9vw,52px);font-weight:900;
+    letter-spacing:6px;color:white;text-align:center;
+    text-shadow:0 0 20px rgba(255,255,255,1),0 0 40px var(--glow),0 0 80px var(--glow);
+    animation:name-pulse 2s ease-in-out infinite;
+  }
+  @keyframes name-pulse{0%,100%{text-shadow:0 0 15px rgba(255,255,255,0.9),0 0 30px var(--glow)}50%{text-shadow:0 0 25px white,0 0 60px var(--glow),0 0 100px var(--glow)}}
+
+  .globe-sub { font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:4px;color:rgba(255,255,255,0.6); }
+
+  .globe-msg {
+    font-size:clamp(13px,3.5vw,18px);color:rgba(255,255,255,0.85);
+    text-align:center;letter-spacing:2px;line-height:1.4;
+    text-shadow:0 0 10px rgba(255,255,255,0.5),0 0 20px var(--glow);
+    animation:msg-fade 5s ease-in-out infinite;max-width:90%;word-break:break-word;min-height:24px;
+  }
+  @keyframes msg-fade{0%,100%{opacity:0.4}40%,60%{opacity:1}}
+
+  .globe-msg.user-msg {
+    font-family:'Orbitron',sans-serif;
+    font-size:var(--user-msg-size, clamp(20px,8vw,48px));
+    font-weight:900;letter-spacing:var(--user-msg-spacing, 4px);color:white;
+    text-shadow:0 0 20px rgba(255,255,255,1),0 0 40px var(--glow),0 0 60px var(--glow);
+    animation:user-msg-glow 1.5s ease-in-out infinite;line-height:1.2;
+  }
+  @keyframes user-msg-glow{0%,100%{opacity:0.85;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+
+  /* ── RING ── */
+  #ring-sep {
+    flex:0 0 14px;background:linear-gradient(180deg,var(--bg2) 0%,#1a0030 50%,var(--bg2) 100%);
+    position:relative;z-index:3;display:flex;align-items:center;justify-content:center;
+  }
+  #ring-sep::before,#ring-sep::after{content:'';position:absolute;left:0;right:0;height:1px;background:var(--glow);opacity:0.25;}
+  #ring-sep::before{top:0}#ring-sep::after{bottom:0}
+  .ring-dots{display:flex;gap:8px;}
+  .ring-dot{width:4px;height:4px;border-radius:50%;background:var(--glow);opacity:0.4;}
+
+  /* ── HANDLE ── */
+  #handle-section {
+    flex:1;position:relative;overflow:visible;
+    background:linear-gradient(180deg,var(--bg1) 0%,#160025 30%,#0e001a 60%,#080012 100%);
+    display:flex;flex-direction:column;align-items:center;
+    padding-top:6px;transition:background 0.5s;
+  }
+  #handle-section::before,#handle-section::after{content:'';position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--glow) 0%,rgba(0,0,0,0) 100%);opacity:0.15;}
+  #handle-section::before{left:0}#handle-section::after{right:0}
+
+  /* ── MEMBERS ── */
+  .section-label{font-family:'Orbitron',sans-serif;font-size:6px;letter-spacing:3px;color:rgba(160,100,255,0.25);margin-bottom:2px;}
+  #member-strip{width:100%;padding:3px 10px 0;display:flex;flex-direction:column;align-items:center;gap:2px;}
+  .member-row{display:flex;justify-content:center;gap:5px;width:100%;}
+  .mbtn{flex:1;max-width:42px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;transition:transform 0.2s;}
+  .mbtn:active{transform:scale(0.85)}
+  .morb{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:all 0.3s;box-shadow:0 0 8px var(--mg,#666);}
+  .morb-emoji{font-size:12px;line-height:1;}
+  .morb-name{font-family:'Orbitron',sans-serif;font-size:4.5px;font-weight:700;color:white;letter-spacing:0.3px;white-space:nowrap;}
+  .mbtn.active .morb{border-color:white;transform:scale(1.2);box-shadow:0 0 14px var(--mg),0 0 28px var(--mg);}
+
+  /* ── MODE BUTTONS ── */
+  #mode-strip{display:flex;gap:4px;padding:5px 10px 0;flex-wrap:wrap;justify-content:center;}
+  .mdbtn{font-family:'Orbitron',sans-serif;font-size:7.5px;letter-spacing:1px;color:rgba(200,160,255,0.5);background:rgba(255,255,255,0.04);border:1px solid rgba(160,100,255,0.18);padding:6px 9px;border-radius:20px;cursor:pointer;transition:all 0.2s;}
+  .mdbtn.active{color:var(--glow);background:rgba(160,100,255,0.15);border-color:var(--glow);box-shadow:0 0 10px rgba(168,85,247,0.25);}
+
+  /* ── BOTTOM BAR ── */
+  #bottom-bar{display:flex;align-items:center;justify-content:space-between;padding:5px 14px 0;width:100%;}
+  .sensor-bar{display:flex;align-items:center;gap:6px;font-family:'Orbitron',sans-serif;font-size:7px;letter-spacing:1px;color:rgba(160,100,255,0.3);}
+  .sdot{width:5px;height:5px;border-radius:50%;background:rgba(160,100,255,0.2);transition:all 0.3s;}
+  .sdot.on{background:#69F0AE;box-shadow:0 0 6px #69F0AE;}
+  #lang-btn{font-size:18px;background:rgba(255,255,255,0.04);border:1px solid rgba(160,100,255,0.18);padding:4px 8px;border-radius:12px;cursor:pointer;transition:all 0.2s;line-height:1;}
+  #lang-btn:active{border-color:var(--glow);}
+
+  /* ── HANDLE TOGGLE ── */
+  #handle-toggle {
+    position:absolute;top:-22px;left:50%;transform:translateX(-50%);
+    width:60px;height:22px;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;z-index:10;
+  }
+  #toggle-arrow {
+    font-size:12px;color:rgba(160,100,255,0.6);
+    transition:transform 0.4s;line-height:1;
+  }
+  #handle-section.collapsed #toggle-arrow { transform:rotate(180deg); }
+
+  /* Collapsible content */
+  #handle-content {
+    width:100%;display:flex;flex-direction:column;align-items:center;
+    overflow:hidden;
+    max-height:300px;
+    transition:max-height 0.5s cubic-bezier(0.4,0,0.2,1), opacity 0.4s;
+    opacity:1;
+  }
+  #handle-section.collapsed #handle-content {
+    max-height:0;opacity:0;
+  }
+
+  #phone-bomb.menu-hidden #handle-toggle {
+    top:auto;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;
+    position:fixed;z-index:20;
+    background:rgba(0,0,0,0.3);
+    border-radius:20px;padding:6px 16px;
+    border:1px solid rgba(160,100,255,0.3);
+    width:auto;height:auto;
+  }
+  #phone-bomb.menu-hidden #toggle-arrow {
+    transform:rotate(180deg);
+    font-size:14px;
+  }
+  #msg-panel{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,0.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity 0.3s;}
+  #msg-panel.open{opacity:1;pointer-events:all;}
+  .panel-title{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:3px;color:var(--glow);}
+  #msg-input{width:100%;max-width:340px;background:rgba(255,255,255,0.06);border:1px solid var(--glow);border-radius:12px;color:white;font-size:18px;text-align:center;padding:14px 16px;outline:none;font-family:'Noto Sans KR',sans-serif;letter-spacing:2px;box-shadow:0 0 20px rgba(168,85,247,0.2);user-select:text;-webkit-user-select:text;}
+  #msg-input::placeholder{color:rgba(255,255,255,0.2);}
+  .panel-hint{font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:2px;color:rgba(255,255,255,0.3);}
+  .panel-btns{display:flex;gap:10px;}
+  .panel-btn{font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:2px;padding:10px 20px;border-radius:20px;cursor:pointer;transition:all 0.2s;border:1px solid;}
+  .panel-btn.confirm{color:var(--glow);border-color:var(--glow);background:rgba(168,85,247,0.15);}
+  .panel-btn.confirm:active{background:rgba(168,85,247,0.35);}
+  .panel-btn.cancel{color:rgba(255,255,255,0.4);border-color:rgba(255,255,255,0.2);background:transparent;}
+
+  /* ── LANG PANEL ── */
+  #lang-panel{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,0.88);display:flex;flex-direction:column;align-items:center;padding:40px 20px 20px;gap:12px;backdrop-filter:blur(10px);overflow-y:auto;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+  #lang-panel.open{opacity:1;pointer-events:all;}
+  .lang-title{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:3px;color:var(--glow);margin-bottom:4px;}
+  .lang-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%;max-width:340px;}
+  .lang-item{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(160,100,255,0.2);border-radius:10px;padding:10px 12px;cursor:pointer;transition:all 0.2s;}
+  .lang-item:active,.lang-item.active{background:rgba(168,85,247,0.2);border-color:var(--glow);}
+  .lang-flag{font-size:18px;}
+  .lang-info{display:flex;flex-direction:column;gap:1px;}
+  .lang-name{font-size:12px;color:white;font-weight:500;}
+  .lang-native{font-size:10px;color:rgba(255,255,255,0.4);}
+  .lang-close{font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:2px;color:rgba(200,160,255,0.5);border:1px solid rgba(160,100,255,0.2);border-radius:20px;padding:8px 20px;cursor:pointer;margin-top:8px;}
+  .lang-close:active{color:var(--glow);border-color:var(--glow);}
+
+  /* ── PARTICLES ── */
+  .particle{position:fixed;pointer-events:none;z-index:500;font-size:22px;animation:p-rise var(--pr,2.5s) ease-out forwards;}
+  @keyframes p-rise{0%{transform:translateY(0) scale(1) rotate(0deg);opacity:1}100%{transform:translateY(-260px) scale(0.1) rotate(40deg);opacity:0}}
+
+  #flash{position:fixed;inset:0;background:white;opacity:0;pointer-events:none;z-index:400;transition:opacity 0.06s;}
+  #flash.on{opacity:0.38}
+
+  @keyframes wave-sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+  .wave-mode #phone-bomb{animation:wave-sway 1s ease-in-out infinite;transform-origin:50% 100%;}
+
+  @keyframes beat-flash{0%,100%{filter:brightness(1)}50%{filter:brightness(2.5)}}
+  .syncing #globe-section{animation:beat-flash 0.45s ease-in-out infinite;}
+
+  @keyframes rainbow-bg{
+    0%  {--glow:#A855F7;--dark:#4C1D95;--bg1:#1a0033}
+    14% {--glow:#38BDF8;--dark:#0C4A6E;--bg1:#001830}
+    28% {--glow:#F9A8D4;--dark:#9D174D;--bg1:#2D0018}
+    42% {--glow:#94A3B8;--dark:#1E293B;--bg1:#0a0f15}
+    57% {--glow:#FB923C;--dark:#9A3412;--bg1:#2a0e00}
+    71% {--glow:#4ADE80;--dark:#166534;--bg1:#001a0e}
+    85% {--glow:#FCD34D;--dark:#92400E;--bg1:#1a1000}
+    100%{--glow:#A855F7;--dark:#4C1D95;--bg1:#1a0033}
+  }
+  .rainbow-mode{animation:rainbow-bg 7s linear infinite;}
+</style>
+</head>
+<body>
+<div id="flash"></div>
+
+<!-- MSG PANEL -->
+<div id="msg-panel">
+  <div class="panel-title">✦ MY MESSAGE ✦</div>
+  <input id="msg-input" type="text" maxlength="30" autocomplete="off" autocorrect="off" spellcheck="false"/>
+  <div class="panel-hint">TAP GLOBE TO CHANGE</div>
+  <div class="panel-btns">
+    <div class="panel-btn confirm" id="msgConfirm">✦ SHOW</div>
+    <div class="panel-btn cancel"  id="msgCancel">CANCEL</div>
+  </div>
+</div>
+
+<!-- LANG PANEL -->
+<div id="lang-panel">
+  <div class="lang-title">🌍 LANGUAGE</div>
+  <div class="lang-grid" id="langGrid"></div>
+  <div class="lang-close" onclick="closeLang()">✕ CLOSE</div>
+</div>
+
+<!-- MAIN -->
+<div id="phone-bomb" class="rainbow-mode">
+
+  <div id="globe-section" onclick="onGlobeTap(event)">
+    <div class="globe-shine"></div>
+    <div class="pulse-ring" style="width:80%;padding-top:80%;--pd:3s;--pdelay:0s;top:10%;left:10%;"></div>
+    <div class="pulse-ring" style="width:80%;padding-top:80%;--pd:3s;--pdelay:1s;top:10%;left:10%;"></div>
+    <div class="pulse-ring" style="width:80%;padding-top:80%;--pd:3s;--pdelay:2s;top:10%;left:10%;"></div>
+    <div class="globe-content">
+      <div class="globe-emoji" id="gEmoji">💜</div>
+      <div class="globe-name"  id="gName">BTS</div>
+      <div class="globe-sub"   id="gSub">ARMY</div>
+      <div class="globe-msg"   id="gMsg">I PURPLE YOU 💜</div>
+    </div>
+  </div>
+
+  <div id="ring-sep">
+    <div class="ring-dots">
+      <div class="ring-dot"></div><div class="ring-dot"></div>
+      <div class="ring-dot"></div><div class="ring-dot"></div>
+      <div class="ring-dot"></div>
+    </div>
+  </div>
+
+  <div id="handle-section">
+    <div id="handle-toggle" onclick="toggleHandle()">
+      <span id="toggle-arrow">▲</span>
+    </div>
+    <div id="handle-content">
+      <div id="member-strip">
+        <div class="section-label">— SELECT MEMBER —</div>
+        <div class="member-row" id="memberRow"></div>
+      </div>
+
+      <div id="mode-strip">
+        <div class="mdbtn active" id="btn-glow"    onclick="setMode('glow')">✦ GLOW</div>
+        <div class="mdbtn"        id="btn-wave"    onclick="setMode('wave')">〰 WAVE</div>
+        <div class="mdbtn"        id="btn-beat"    onclick="startBeat()">♫ BEAT</div>
+        <div class="mdbtn"        id="btn-flash"   onclick="setMode('flash')">⚡ FLASH</div>
+        <div class="mdbtn"        id="btn-message" onclick="openMsgPanel()">✏ MSG</div>
+        <div class="mdbtn"        id="btn-tilt"    onclick="toggleMotion()">📱 TILT</div>
+      </div>
+
+      <div id="bottom-bar">
+        <div class="sensor-bar">
+          <div class="sdot" id="motionDot"></div><span id="motionLbl">TILT</span>
+          <div class="sdot" id="audioDot"></div><span id="audioLbl">MIC</span>
+        </div>
+        <div id="lang-btn" onclick="openLang()"><span id="langFlag">🇰🇷</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const LANGS = [
+  { code:'ko', flag:'🇰🇷', name:'Korean',     native:'한국어',    iLoveYou:'보라해 💜',          msgs:['I PURPLE YOU 💜','보라해 보라해','우리 영원히 함께','방탄 사랑해','오늘도 빛나','영원히 보라해'] },
+  { code:'en', flag:'🇺🇸', name:'English',    native:'English',   iLoveYou:'I PURPLE YOU 💜',    msgs:['I PURPLE YOU 💜','FOREVER ARMY','WE ARE BULLETPROOF','PURPLE OCEAN 💜','LOVE YOURSELF','WITH YOU ALWAYS'] },
+  { code:'ja', flag:'🇯🇵', name:'Japanese',   native:'日本語',     iLoveYou:'ポラへ 💜',           msgs:['ポラへ 💜','永遠に一緒に','防弾少年団 愛してる','今夜も輝いて','ずっと一緒に','愛してます'] },
+  { code:'zh', flag:'🇨🇳', name:'Chinese',    native:'中文',      iLoveYou:'紫色的爱 💜',         msgs:['紫色的爱 💜','永远在一起','防弹少年团爱你','今夜也要发光','永远的阿米','我爱你们'] },
+  { code:'es', flag:'🇪🇸', name:'Spanish',    native:'Español',   iLoveYou:'TE AMO ARMY 💜',     msgs:['TE AMO ARMY 💜','PARA SIEMPRE','SOMOS BULLETPROOF','OCÉANO MORADO 💜','ÁMATE A TI MISMO','SIEMPRE CONTIGO'] },
+  { code:'pt', flag:'🇧🇷', name:'Portuguese', native:'Português', iLoveYou:'EU TE AMO 💜',        msgs:['EU TE AMO 💜','PARA SEMPRE ARMY','SOMOS BULLETPROOF','OCEANO ROXO 💜','AME A SI MESMO','SEMPRE CONTIGO'] },
+  { code:'fr', flag:'🇫🇷', name:'French',     native:'Français',  iLoveYou:'JE T\'AIME 💜',      msgs:['JE T\'AIME 💜','POUR TOUJOURS','NOUS SOMMES ARMY','OCÉAN VIOLET 💜','AIME-TOI','TOUJOURS ENSEMBLE'] },
+  { code:'de', flag:'🇩🇪', name:'German',     native:'Deutsch',   iLoveYou:'ICH LIEBE DICH 💜',  msgs:['ICH LIEBE DICH 💜','FÜR IMMER ARMY','WIR SIND BULLETPROOF','LILA OZEAN 💜','LIEBE DICH SELBST','IMMER ZUSAMMEN'] },
+  { code:'id', flag:'🇮🇩', name:'Indonesian', native:'Bahasa',    iLoveYou:'AKU CINTA KAMU 💜',  msgs:['AKU CINTA KAMU 💜','SELAMANYA ARMY','KITA BULLETPROOF','SAMUDRA UNGU 💜','CINTAI DIRIMU','SELALU BERSAMA'] },
+  { code:'tl', flag:'🇵🇭', name:'Filipino',   native:'Filipino',  iLoveYou:'MAHAL KITA 💜',      msgs:['MAHAL KITA 💜','HABANG BUHAY','TAYO AY BULLETPROOF','PURPLE OCEAN 💜','IBIGIN MO ANG SARILI','LAGI MAGKASAMA'] },
+  { code:'th', flag:'🇹🇭', name:'Thai',       native:'ภาษาไทย',   iLoveYou:'รักนะ 💜',            msgs:['รักนะ 💜','ตลอดไป อาร์มี่','เราคือ BULLETPROOF','ทะเลม่วง 💜','รักตัวเอง','อยู่ด้วยกันตลอด'] },
+  { code:'vi', flag:'🇻🇳', name:'Vietnamese', native:'Tiếng Việt',iLoveYou:'YÊU BẠN 💜',         msgs:['YÊU BẠN 💜','MÃI MÃI ARMY','CHÚNG TA BULLETPROOF','ĐẠI DƯƠNG TÍM 💜','YÊU BẢN THÂN','LUÔN BÊN NHAU'] },
+  { code:'ar', flag:'🇸🇦', name:'Arabic',     native:'العربية',   iLoveYou:'أحبك 💜',             msgs:['أحبك 💜','للأبد آرمي','نحن رصاصة','المحيط البنفسجي 💜','أحب نفسك','دائماً معاً'] },
+  { code:'hi', flag:'🇮🇳', name:'Hindi',      native:'हिंदी',     iLoveYou:'मैं तुमसे प्यार करता हूँ 💜', msgs:['मैं तुमसे प्यार करता हूँ 💜','हमेशा साथ','हम बुलेटप्रूफ हैं','बैंगनी समुद्र 💜','खुद से प्यार करो','हमेशा साथ रहेंगे'] },
+  { code:'tr', flag:'🇹🇷', name:'Turkish',    native:'Türkçe',    iLoveYou:'SENI SEVİYORUM 💜',  msgs:['SENI SEVİYORUM 💜','SONSUZA KADAR ARMY','BİZ BULLETPROOF','MOR OKYANUS 💜','KENDİNİ SEV','HEP BIRLIKTE'] },
+  { code:'ru', flag:'🇷🇺', name:'Russian',    native:'Русский',   iLoveYou:'Я ЛЮБЛЮ ТЕБЯ 💜',    msgs:['Я ЛЮБЛЮ ТЕБЯ 💜','НАВСЕГДА АРМИ','МЫ BULLETPROOF','ФИОЛЕТОВЫЙ ОКЕАН 💜','ЛЮБИ СЕБЯ','ВСЕГДА ВМЕСТЕ'] },
+  { code:'pl', flag:'🇵🇱', name:'Polish',     native:'Polski',    iLoveYou:'KOCHAM CIĘ 💜',      msgs:['KOCHAM CIĘ 💜','NA ZAWSZE ARMY','JESTEŚMY BULLETPROOF','FIOLETOWY OCEAN 💜','KOCHAJ SIEBIE','ZAWSZE RAZEM'] },
+  { code:'nl', flag:'🇳🇱', name:'Dutch',      native:'Nederlands',iLoveYou:'IK HOU VAN JOU 💜',  msgs:['IK HOU VAN JOU 💜','VOOR ALTIJD ARMY','WIJ ZIJN BULLETPROOF','PAARSE OCEAAN 💜','HOUD VAN JEZELF','ALTIJD SAMEN'] },
+  { code:'sv', flag:'🇸🇪', name:'Swedish',    native:'Svenska',   iLoveYou:'JAG ÄLSKAR DIG 💜',  msgs:['JAG ÄLSKAR DIG 💜','FÖR ALLTID ARMY','VI ÄR BULLETPROOF','LILA OCEAN 💜','ÄLSKA DIG SJÄLV','ALLTID TILLSAMMANS'] },
+  { code:'it', flag:'🇮🇹', name:'Italian',    native:'Italiano',  iLoveYou:'TI AMO 💜',          msgs:['TI AMO 💜','PER SEMPRE ARMY','SIAMO BULLETPROOF','OCEANO VIOLA 💜','AMA TE STESSO','SEMPRE INSIEME'] },
+];
+
+const MEMBERS = [
+  { id:0, name:'BTS',       sub:'ARMY',     emoji:'💜', glow:'#A855F7', dark:'#4C1D95', bg1:'#1a0033' },
+  { id:1, name:'RM',        sub:'LEADER',   emoji:'🌊', glow:'#38BDF8', dark:'#0C4A6E', bg1:'#001830' },
+  { id:2, name:'Jin',       sub:'VOCALIST', emoji:'🌸', glow:'#F9A8D4', dark:'#9D174D', bg1:'#2D0018' },
+  { id:3, name:'SUGA',      sub:'GENIUS',   emoji:'🖤', glow:'#94A3B8', dark:'#1E293B', bg1:'#0a0f15' },
+  { id:4, name:'J-Hope',    sub:'HOPE',     emoji:'☀️', glow:'#FB923C', dark:'#9A3412', bg1:'#2a0e00' },
+  { id:5, name:'Jimin',     sub:'FILTER',   emoji:'🌟', glow:'#FCD34D', dark:'#92400E', bg1:'#1a1000' },
+  { id:6, name:'V',         sub:'TAEHYUNG', emoji:'🍀', glow:'#4ADE80', dark:'#166534', bg1:'#001a0e' },
+  { id:7, name:'Jung Kook', sub:'GOLDEN',   emoji:'💜', glow:'#A855F7', dark:'#4C1D95', bg1:'#1a0033' },
+];
+
+let cur = MEMBERS[0], curLang = null, mode = 'glow';
+let motionOn=false, beatOn=false, beatIv=null, actx=null;
+let msgI=0, flashT=null, userMsg=null;
+
+const phoneBomb    = document.getElementById('phone-bomb');
+const globeSection = document.getElementById('globe-section');
+const gEmoji=document.getElementById('gEmoji');
+const gName=document.getElementById('gName');
+const gSub=document.getElementById('gSub');
+const gMsg=document.getElementById('gMsg');
+const flashEl=document.getElementById('flash');
+const handleSection=document.getElementById('handle-section');
+const root=document.documentElement;
+
+// Lang detect
+function detectLang(){ const bl=(navigator.language||'en').toLowerCase().split('-')[0]; return LANGS.find(l=>l.code===bl)||LANGS[1]; }
+curLang=detectLang();
+document.getElementById('langFlag').textContent=curLang.flag;
+
+// Lang grid
+const langGrid=document.getElementById('langGrid');
+LANGS.forEach(l=>{
+  const item=document.createElement('div');
+  item.className='lang-item'+(l.code===curLang.code?' active':'');
+  item.dataset.code=l.code;
+  item.innerHTML=`<span class="lang-flag">${l.flag}</span><div class="lang-info"><div class="lang-name">${l.name}</div><div class="lang-native">${l.native}</div></div>`;
+  item.onclick=()=>selectLang(l);
+  langGrid.appendChild(item);
+});
+function selectLang(l){ curLang=l; document.getElementById('langFlag').textContent=l.flag; document.querySelectorAll('.lang-item').forEach(el=>el.classList.toggle('active',el.dataset.code===l.code)); if(!userMsg){msgI=0;showMsg();} closeLang(); }
+function openLang(){ document.getElementById('lang-panel').classList.add('open'); }
+function closeLang(){ document.getElementById('lang-panel').classList.remove('open'); }
+
+// Member buttons
+const memberRow=document.getElementById('memberRow');
+MEMBERS.forEach((m,i)=>{
+  const btn=document.createElement('div'); btn.className='mbtn'+(i===0?' active':''); btn.style.setProperty('--mg',m.glow);
+  const orb=document.createElement('div'); orb.className='morb'; orb.style.background=`radial-gradient(circle at 35% 35%,${m.glow}cc,${m.dark})`; orb.style.setProperty('--mg',m.glow);
+  const oe=document.createElement('div'); oe.className='morb-emoji'; oe.textContent=m.emoji;
+  const on_=document.createElement('div'); on_.className='morb-name'; on_.textContent=m.name;
+  orb.appendChild(oe); orb.appendChild(on_); btn.appendChild(orb);
+  btn.onclick=()=>selectMember(m,btn);
+  memberRow.appendChild(btn);
+});
+
+function applyColor(m){
+  root.style.setProperty('--glow',m.glow); root.style.setProperty('--dark',m.dark); root.style.setProperty('--bg1',m.bg1);
+  globeSection.style.background=`radial-gradient(ellipse at 50% 60%,rgba(255,255,255,0.15) 0%,${m.glow} 25%,${m.dark} 55%,${m.bg1} 75%,var(--bg2) 100%)`;
+  handleSection.style.background=`linear-gradient(180deg,${m.bg1} 0%,#160025 30%,#0e001a 60%,#080012 100%)`;
+  document.querySelectorAll('.pulse-ring').forEach(r=>r.style.borderColor=m.glow);
+  gEmoji.textContent=m.emoji; gName.textContent=m.name; gSub.textContent=m.sub;
+  document.getElementById('themeColor').content=m.bg1;
+}
+
+function selectMember(m,btn){
+  cur=m; if(!userMsg)msgI=0;
+  document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+  phoneBomb.classList.remove('rainbow-mode'); applyColor(m);
+  if(m.id===0) phoneBomb.classList.add('rainbow-mode');
+  showMsg(); spawnParticles(5,m.emoji); doFlash(130);
+}
+
+function showMsg(){
+  if(userMsg){ gMsg.textContent=userMsg; gMsg.className='globe-msg user-msg'; }
+  else { gMsg.textContent=curLang.msgs[msgI%curLang.msgs.length]; gMsg.className='globe-msg'; }
+}
+setInterval(()=>{ if(!userMsg){msgI++;showMsg();} },5000);
+
+// Msg panel
+function openMsgPanel(){
+  const input=document.getElementById('msg-input');
+  input.placeholder=curLang.iLoveYou;
+  if(userMsg) input.value=userMsg;
+  document.getElementById('msg-panel').classList.add('open');
+  setTimeout(()=>input.focus(),300);
+}
+document.getElementById('msgConfirm').onclick=()=>{
+  const val=document.getElementById('msg-input').value.trim();
+  if(val){
+    userMsg=val;
+    document.getElementById('btn-message').classList.add('active');
+    const len=val.length;
+    let size,spacing;
+    if(len<=1)      {size='clamp(72px,22vw,110px)';spacing='8px';}
+    else if(len<=2) {size='clamp(60px,18vw,90px)'; spacing='7px';}
+    else if(len<=3) {size='clamp(50px,15vw,72px)'; spacing='6px';}
+    else if(len<=5) {size='clamp(38px,11vw,56px)'; spacing='5px';}
+    else if(len<=8) {size='clamp(28px,8vw,40px)';  spacing='3px';}
+    else if(len<=12){size='clamp(20px,6vw,30px)';  spacing='2px';}
+    else            {size='clamp(14px,4vw,20px)';  spacing='1px';}
+    root.style.setProperty('--user-msg-size',size);
+    root.style.setProperty('--user-msg-spacing',spacing);
+  } else {
+    userMsg=null; document.getElementById('btn-message').classList.remove('active');
+  }
+  showMsg(); document.getElementById('msg-panel').classList.remove('open');
+  if(userMsg) spawnParticles(6,cur.emoji);
+};
+document.getElementById('msgCancel').onclick=()=>document.getElementById('msg-panel').classList.remove('open');
+
+function onGlobeTap(e){
+  if(document.getElementById('msg-panel').classList.contains('open')) return;
+  if(document.getElementById('lang-panel').classList.contains('open')) return;
+  if(!userMsg){msgI++;showMsg();}
+  spawnParticles(5,cur.emoji); doFlash(100);
+  // Get coords from touch or mouse
+  const cx = e.changedTouches ? e.changedTouches[0].clientX : e.clientX;
+  const cy = e.changedTouches ? e.changedTouches[0].clientY : e.clientY;
+  if(!document.getElementById('ripSt')){
+    const st=document.createElement('style');st.id='ripSt';
+    st.textContent='@keyframes rip{from{width:0;height:0;opacity:0.8}to{width:300px;height:300px;opacity:0}}';
+    document.head.appendChild(st);
+  }
+  const rip=document.createElement('div');
+  Object.assign(rip.style,{position:'fixed',left:cx+'px',top:cy+'px',borderRadius:'50%',background:`radial-gradient(circle,${cur.glow}66,transparent 70%)`,animation:'rip 0.7s ease-out forwards',pointerEvents:'none',zIndex:'300',transform:'translate(-50%,-50%)',width:'0',height:'0'});
+  document.body.appendChild(rip); setTimeout(()=>rip.remove(),800);
+}
+
+function setMode(m){
+  mode=m; stopBeat(); clearTimeout(flashT);
+  phoneBomb.classList.remove('wave-mode','syncing');
+  document.querySelectorAll('.mdbtn').forEach(b=>b.classList.remove('active'));
+  if(userMsg) document.getElementById('btn-message').classList.add('active');
+  const el=document.getElementById('btn-'+m); if(el) el.classList.add('active');
+  if(m==='wave') phoneBomb.classList.add('wave-mode');
+  if(m==='flash') runFlash();
+}
+
+function runFlash(){ if(mode!=='flash')return; doFlash(75); flashT=setTimeout(runFlash,260+Math.random()*540); }
+function doFlash(dur){ flashEl.classList.add('on'); setTimeout(()=>flashEl.classList.remove('on'),dur); }
+
+async function startBeat(){
+  if(beatOn){stopBeat();setMode('glow');return;}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    actx=new(window.AudioContext||window.webkitAudioContext)();
+    const an=actx.createAnalyser();an.fftSize=256;
+    actx.createMediaStreamSource(stream).connect(an);
+    const data=new Uint8Array(an.frequencyBinCount);
+    beatOn=true;mode='beat';phoneBomb.classList.add('syncing');
+    document.getElementById('btn-beat').classList.add('active');
+    document.getElementById('audioDot').classList.add('on');
+    document.getElementById('audioLbl').textContent='MIC ●';
+    const tick=()=>{ if(!beatOn)return; an.getByteFrequencyData(data); const bass=data.slice(0,10).reduce((a,b)=>a+b,0)/10; if(bass>85){doFlash(50);if(bass>130)spawnParticles(1,cur.emoji);} globeSection.style.filter=`brightness(${1+bass/160})`; requestAnimationFrame(tick); }; tick();
+  }catch(e){
+    beatOn=true;mode='beat';phoneBomb.classList.add('syncing');
+    document.getElementById('btn-beat').classList.add('active');
+    let ph=0; beatIv=setInterval(()=>{doFlash(65);if(ph%4===0)spawnParticles(2,cur.emoji);ph++;},480);
+  }
+}
+function stopBeat(){
+  if(!beatOn)return; beatOn=false; clearInterval(beatIv);
+  if(actx){actx.close();actx=null;}
+  phoneBomb.classList.remove('syncing'); globeSection.style.filter='';
+  document.getElementById('audioDot').classList.remove('on');
+  document.getElementById('audioLbl').textContent='MIC';
+}
+
+function toggleMotion(){
+  if(motionOn){ window.removeEventListener('deviceorientation',onOri); motionOn=false; phoneBomb.style.transform=''; document.getElementById('motionDot').classList.remove('on'); document.getElementById('motionLbl').textContent='TILT'; return; }
+  const go=()=>{ motionOn=true; document.getElementById('motionDot').classList.add('on'); document.getElementById('motionLbl').textContent='TILT ●'; window.addEventListener('deviceorientation',onOri); };
+  typeof DeviceOrientationEvent?.requestPermission==='function'?DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')go();}):go();
+}
+function onOri(e){ if(!motionOn)return; const tx=Math.max(-20,Math.min(20,e.gamma||0)); phoneBomb.style.transform=`rotateZ(${tx*0.4}deg)`; }
+
+const pE=['💜','⭐','✨','💫','🌟','🎵','🎶','💎'];
+function spawnParticles(n,main){ for(let i=0;i<n;i++){ const p=document.createElement('div');p.className='particle';p.textContent=i===0?main:pE[Math.floor(Math.random()*pE.length)];p.style.left=(15+Math.random()*70)+'vw';p.style.top=(10+Math.random()*50)+'vh';p.style.setProperty('--pr',(1.5+Math.random()*2)+'s');document.body.appendChild(p);setTimeout(()=>p.remove(),3500); } }
+
+const ringEl = document.getElementById('ring-sep');
+const handleEl = document.getElementById('handle-section');
+const handleContent = document.getElementById('handle-content');
+const toggleArrow = document.getElementById('toggle-arrow');
+let menuHidden = false;
+
+function toggleHandle(){
+  menuHidden = !menuHidden;
+  if(menuHidden){
+    // 절대좌표로 globe 완전 풀스크린
+    globeSection.style.position = 'fixed';
+    globeSection.style.top = '0';
+    globeSection.style.left = '0';
+    globeSection.style.width = '100%';
+    globeSection.style.height = '100%';
+    globeSection.style.zIndex = '50';
+    ringEl.style.display = 'none';
+    handleEl.style.display = 'none';
+    handleContent.style.maxHeight = '0';
+    toggleArrow.textContent = '▼';
+    // 하단 버튼 고정
+    toggleArrow.parentElement.style.position = 'fixed';
+    toggleArrow.parentElement.style.bottom = 'calc(20px + env(safe-area-inset-bottom))';
+    toggleArrow.parentElement.style.left = '50%';
+    toggleArrow.parentElement.style.transform = 'translateX(-50%)';
+    toggleArrow.parentElement.style.zIndex = '100';
+    toggleArrow.parentElement.style.background = 'rgba(0,0,0,0.4)';
+    toggleArrow.parentElement.style.borderRadius = '20px';
+    toggleArrow.parentElement.style.padding = '8px 20px';
+    toggleArrow.parentElement.style.border = '1px solid rgba(160,100,255,0.4)';
+  } else {
+    // 원래대로
+    globeSection.style.position = '';
+    globeSection.style.top = '';
+    globeSection.style.left = '';
+    globeSection.style.width = '';
+    globeSection.style.height = '';
+    globeSection.style.zIndex = '';
+    ringEl.style.display = '';
+    handleEl.style.display = '';
+    handleContent.style.maxHeight = '300px';
+    handleContent.style.opacity = '1';
+    handleEl.style.flex = '1';
+    toggleArrow.textContent = '▲';
+    toggleArrow.parentElement.style.cssText = '';
+  }
+}
+
+// Swipe + tap on globe — separate swipe from tap
+let touchStartY = 0;
+let touchStartX = 0;
+let isSwiping = false;
+
+globeSection.addEventListener('touchstart', e => {
+  touchStartY = e.touches[0].clientY;
+  touchStartX = e.touches[0].clientX;
+  isSwiping = false;
+}, { passive: true });
+
+globeSection.addEventListener('touchmove', e => {
+  const dy = Math.abs(e.touches[0].clientY - touchStartY);
+  const dx = Math.abs(e.touches[0].clientX - touchStartX);
+  if (dy > 10 || dx > 10) isSwiping = true;
+}, { passive: true });
+
+globeSection.addEventListener('touchend', e => {
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dy) > 40) {
+    if (dy > 0 && !menuHidden) toggleHandle();  // swipe down → hide
+    if (dy < 0 && menuHidden) toggleHandle();   // swipe up → show
+  } else if (!isSwiping) {
+    onGlobeTap(e);
+  }
+}, { passive: true });
+
+// Desktop click fallback (touch devices handled via touchend above)
+globeSection.addEventListener('click', e => {
+  if ('ontouchstart' in window) return; // skip on touch devices
+  onGlobeTap(e);
+});
+
+// Init
+applyColor(MEMBERS[0]); phoneBomb.classList.add('rainbow-mode'); showMsg();
+</script>
+</body>
+</html>
