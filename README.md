@@ -2,10 +2,6 @@
 
 > **스마트폰이 응원봉이 된다 / Your phone IS the lightstick**
 
-[![Deploy](https://img.shields.io/badge/Deployed-Cloudflare%20Pages-orange?style=flat-square)](https://pages.cloudflare.com)
-[![License](https://img.shields.io/badge/License-MIT-purple?style=flat-square)]()
-[![Cost](https://img.shields.io/badge/Server%20Cost-%240-brightgreen?style=flat-square)]()
-
 ---
 
 ## 🇰🇷 한국어
